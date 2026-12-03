@@ -24,7 +24,6 @@ import {
   MenuGroup,
   MenuSurface,
   observeStickyMenuGroups,
-  rankByName,
   StateDot,
   Tag,
   Toast,
@@ -33,6 +32,14 @@ import {
 import type { ModelLabelOwner, ModelSelectInjected } from '@deepseek-ai/dsh-client-ui-model-selection/client'
 import type { Translate, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots'
 import { CODEBUDDY_PROVIDER } from '../constants.js'
+
+/** Local name ranking: upstream removed `rankByName` from ui-primitives in DSH 0.2.3. */
+function rankByName(models: readonly any[], query: string): any[] {
+  const list = Array.isArray(models) ? [...models] : []
+  const q = String(query || '').trim().toLowerCase()
+  if (!q) return list
+  return list.filter((m) => String(m?.name || m?.id || '').toLowerCase().includes(q))
+}
 import { ModelLabelOutlet } from './label-outlet.js'
 import type { LabelSlotFace } from './label-outlet.js'
 import { badgesOf, creditsOf, rowRate } from './model-badges.js'
